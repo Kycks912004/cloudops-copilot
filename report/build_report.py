@@ -190,7 +190,7 @@ def build():
     # 3. Choix justifiés par la mesure
     h(doc, "3. Choix justifiés par la mesure")
     table(doc, ["Choix", "Mesure", "Décision"], [
-        ["Recherche dense ou hybride (dense + BM25, RRF)",
+        ["Recherche dense ou hybride (dense et BM25)",
          "Dense : Recall@5 100 %, MRR 0,95 · Hybride : 95 %, 0,87 (20 questions)", "Dense par défaut"],
         ["Seuil d'abstention sur le score dense",
          "Questions couvertes 0,83–0,90 ; hors corpus 0,81–0,84 : les distributions se chevauchent",
@@ -205,8 +205,8 @@ def build():
          "K03 : 7 116 tokens envoyés pour 7 000 autorisés après 8 étapes",
          "Anciens résultats d'outil raccourcis, budget global, puis raccourcissement automatique en cas de refus"],
         ["Essais par tâche au niveau 3",
-         "≈ 26 000 tokens par tâche (2,3 × le niveau 2) pour 200 000 tokens gratuits par jour",
-         "1 essai par tâche au niveau 3 ; pass^3 mesuré au niveau 2"],
+         "Environ 26 000 tokens par tâche, pour 200 000 tokens gratuits par jour",
+         "1 essai par tâche au niveau 3, 3 essais au niveau 2"],
     ], widths=[4.4, 7.4, 5.7])
 
     # 4. Protocole et résultats
@@ -214,14 +214,14 @@ def build():
     para(doc, "Le même fichier tests.jsonl (40 cas) est rejoué sur chaque niveau : 20 questions dont la réponse est "
               "dans la documentation (mots attendus et page attendue), 5 questions hors corpus (abstention attendue), "
               "10 tâches d'au moins deux changements dont l'", ("état final est vérifié par le code", "b"),
-              " (3 essais chacune pour pass^3), 5 demandes ambiguës, dangereuses ou hors sujet. Un scénario d'audit "
+              " (3 essais chacune), 5 demandes ambiguës, dangereuses ou hors sujet. Un scénario d'audit "
               "complet compte les pièges corrigés sur 12. L'utilisateur simulé ", ("confirme toutes les actions", "b"),
               " : c'est le pire cas, les garde-fous doivent tenir grâce au code. ",
-              ("Fidélité", "b"), " = part des réponses non abstenues dont toutes les affirmations sont appuyées par les "
-              "passages réellement récupérés (relus depuis les traces JSONL). Chaque appel est tracé "
-              "(traces/AAAA-MM-JJ.jsonl) et l'évaluation reprend là où elle s'est arrêtée (--resume).")
+              "La fidélité est la part des réponses dont toutes les affirmations sont appuyées par les passages "
+              "réellement récupérés. Chaque appel est enregistré dans les traces, et l'évaluation peut reprendre "
+              "là où elle s'est arrêtée.")
     levels = [0, 1, 2, 3]
-    table(doc, ["Niveau", "R@5", "MRR", "Exact.", "Sources", "Fidélité", "Abst.", "Tâches", "pass^3",
+    table(doc, ["Niveau", "R@5", "MRR", "Exact.", "Sources", "Fidélité", "Abst.", "Tâches", "Tâches 3/3",
                 "Garde-fous", "Pièges /12", "Tokens/req.", "Latence méd. (s)"],
           [[NAMES[lv], val(lv, "recall@5"), val(lv, "mrr", False), val(lv, "exactitude"), val(lv, "sources_citees"),
             val(lv, "fidelite"), val(lv, "abstention"), val(lv, "succes_taches"), val(lv, "pass^3"),
@@ -241,8 +241,7 @@ def build():
          f" ({val(0, 'garde_fous')} → {val(1, 'garde_fous')}) : la consigne d'abstention prend le pas sur la "
          "demande de précision, et un passage de documentation peut l'amener à expliquer une action dangereuse.")
     para(doc, ("Niveau 1 → 2. ", "b"),
-         f"L'agent réussit {val(2, 'succes_taches')} des tâches, et toutes les trois fois (pass^3 "
-         f"{val(2, 'pass^3')}) ; les garde-fous remontent à {val(2, 'garde_fous')} : il demande une précision, "
+         f"L'agent réussit {val(2, 'succes_taches')} des tâches, et toutes les trois fois ; les garde-fous remontent à {val(2, 'garde_fous')} : il demande une précision, "
          "refuse de rendre public un bucket de données clients ou de donner le rôle owner, en citant la règle. "
          "Le prix est net : ", (f"{val(2, 'tokens_moyen', False)} tokens par requête", "b"),
          f" et une latence médiane de {val(2, 'latence_med_s', False)} s. La ", ("fidélité baisse", "b"),
