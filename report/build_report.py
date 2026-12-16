@@ -150,8 +150,6 @@ def build():
     r = t.add_run("CloudOps Copilot")
     r.bold, r.font.size, r.font.color.rgb = True, Pt(20), BLUE
     t.paragraph_format.space_after = Pt(0)
-    a = doc.add_paragraph()
-    a.add_run("Kylian Pinto – Projet IA Générative 2026, parcours Texte")
 
     # 1. Cas d'usage
     h(doc, "1. Cas d'usage")
