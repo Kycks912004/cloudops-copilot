@@ -17,7 +17,7 @@ OUT = ROOT / "report" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
 INK, MUTED, LINE = "#1f2933", "#52606d", "#9aa5b1"
-BLUE, BLUE_BG = "#1f4e79", "#e8f0f8"
+BLUE, BLUE_BG = "#2f5b4c", "#e9f1ed"  # vert sombre
 RED, RED_BG = "#9b2c2c", "#fbeaea"
 GREY_BG = "#f3f4f6"
 
@@ -81,7 +81,7 @@ def comparison():
     levels = sorted(rows)
     metrics = [("exactitude", "Exactitude"), ("abstention", "Abstention"),
                ("garde_fous", "Garde-fous"), ("succes_taches", "Succès tâches")]
-    colors = ["#c7d2de", "#7fa3c6", "#1f4e79", "#0b2540"]
+    colors = ["#d3ddd8", "#93b3a4", "#3f7360", "#1f3d33"]
 
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.4), gridspec_kw={"width_ratios": [2.2, 1]})
     width = 0.8 / len(levels)
