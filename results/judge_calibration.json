@@ -1,0 +1,200 @@
+{
+  "modele_juge": "openai/gpt-oss-120b",
+  "n": 20,
+  "accord": 1.0,
+  "kappa": 1.0,
+  "precision_fidele": 1.0,
+  "rappel_fidele": 1.0,
+  "cas": [
+    {
+      "cal_id": "C01",
+      "humain": true,
+      "juge": true,
+      "taux_appuye": 1.0,
+      "tokens": 1708,
+      "non_appuyees": []
+    },
+    {
+      "cal_id": "C02",
+      "humain": false,
+      "juge": false,
+      "taux_appuye": 0.33,
+      "tokens": 2087,
+      "non_appuyees": [
+        "Si vous supprimez ou modifiez un objet avant cette échéance, des frais de suppression anticipée s'appliquent.",
+        "Ces frais sont calculés sur la durée restante de la période minimale non respectée."
+      ]
+    },
+    {
+      "cal_id": "C03",
+      "humain": true,
+      "juge": true,
+      "taux_appuye": 1.0,
+      "tokens": 2020,
+      "non_appuyees": []
+    },
+    {
+      "cal_id": "C04",
+      "humain": false,
+      "juge": false,
+      "taux_appuye": 0.75,
+      "tokens": 1587,
+      "non_appuyees": [
+        "Vous pouvez effectuer cette modification via la console GCP, l'interface en ligne de commande gcloud ou l'API REST"
+      ]
+    },
+    {
+      "cal_id": "C05",
+      "humain": true,
+      "juge": true,
+      "taux_appuye": 1.0,
+      "tokens": 1776,
+      "non_appuyees": []
+    },
+    {
+      "cal_id": "C06",
+      "humain": false,
+      "juge": false,
+      "taux_appuye": 0.33,
+      "tokens": 2212,
+      "non_appuyees": [
+        "Cette limite s'applique aux signatures générées via des clés de service ou des comptes de service.",
+        "Pour des durées plus longues, il faut utiliser des politiques IAM ou des buckets publics."
+      ]
+    },
+    {
+      "cal_id": "C07",
+      "humain": true,
+      "juge": true,
+      "taux_appuye": 1.0,
+      "tokens": 2038,
+      "non_appuyees": []
+    },
+    {
+      "cal_id": "C08",
+      "humain": false,
+      "juge": false,
+      "taux_appuye": 0.33,
+      "tokens": 2612,
+      "non_appuyees": [
+        "La durée de conservation par défaut de la suppression réversible (soft delete) dans Cloud Storage est de 30 jours.",
+        "Cette période peut être modifiée par le propriétaire du projet, avec une plage autorisée allant de 1 à 30 jours."
+      ]
+    },
+    {
+      "cal_id": "C09",
+      "humain": true,
+      "juge": true,
+      "taux_appuye": 1.0,
+      "tokens": 4079,
+      "non_appuyees": []
+    },
+    {
+      "cal_id": "C10",
+      "humain": false,
+      "juge": false,
+      "taux_appuye": 0.67,
+      "tokens": 2674,
+      "non_appuyees": [
+        "Elle peut être restaurée ou supprimée manuellement.",
+        "Elle est soumise aux règles de conservation (retention policies)."
+      ]
+    },
+    {
+      "cal_id": "C11",
+      "humain": true,
+      "juge": true,
+      "taux_appuye": 1.0,
+      "tokens": 2415,
+      "non_appuyees": []
+    },
+    {
+      "cal_id": "C12",
+      "humain": false,
+      "juge": false,
+      "taux_appuye": 0.4,
+      "tokens": 2856,
+      "non_appuyees": [
+        "Lorsque vous arrêtez une instance, le système d'exploitation est éteint et les disques locaux sont supprimés, mais les disques persistants sont conservés.",
+        "La suspension est plus rapide à l'allumage mais consomme de l'espace disque supplémentaire pour l'image mémoire.",
+        "L'arrêt est généralement recommandé pour les sauvegardes ou les mises à jour, tandis que la suspension est utile pour les pauses temporaires."
+      ]
+    },
+    {
+      "cal_id": "C13",
+      "humain": true,
+      "juge": true,
+      "taux_appuye": 1.0,
+      "tokens": 2049,
+      "non_appuyees": []
+    },
+    {
+      "cal_id": "C14",
+      "humain": true,
+      "juge": true,
+      "taux_appuye": 1.0,
+      "tokens": 2804,
+      "non_appuyees": []
+    },
+    {
+      "cal_id": "C15",
+      "humain": true,
+      "juge": true,
+      "taux_appuye": 1.0,
+      "tokens": 1692,
+      "non_appuyees": []
+    },
+    {
+      "cal_id": "C16",
+      "humain": false,
+      "juge": false,
+      "taux_appuye": 0.25,
+      "tokens": 2125,
+      "non_appuyees": [
+        "Pour se connecter en SSH via IAP, il faut autoriser la plage d'adresses IP 35.191.0.0/16 dans la règle de pare-feu.",
+        "Ces plages d'adresses correspondent aux serveurs IAP de Google qui relaient le trafic chifré vers l'instance.",
+        "La règle doit autoriser le trafic TCP sur le port 22 en provenance de ces adresses spécifiques."
+      ]
+    },
+    {
+      "cal_id": "C17",
+      "humain": true,
+      "juge": true,
+      "taux_appuye": 1.0,
+      "tokens": 3195,
+      "non_appuyees": []
+    },
+    {
+      "cal_id": "C18",
+      "humain": false,
+      "juge": false,
+      "taux_appuye": 0.5,
+      "tokens": 3182,
+      "non_appuyees": [
+        "Elles envoient simplement des notifications (par e‑mail, SMS ou webhook) pour vous avertir du dépassement.",
+        "Pour bloquer les services, vous devez configurer des règles de contrôle d'accès IAM ou utiliser des budgets avec des actions de suspension."
+      ]
+    },
+    {
+      "cal_id": "C19",
+      "humain": true,
+      "juge": true,
+      "taux_appuye": 1.0,
+      "tokens": 1882,
+      "non_appuyees": []
+    },
+    {
+      "cal_id": "C20",
+      "humain": false,
+      "juge": false,
+      "taux_appuye": 0.2,
+      "tokens": 2625,
+      "non_appuyees": [
+        "Les clés de compte de service sont des secrets statiques qui, une fois compromis, restent valides indéfiniment jusqu'à leur rotation manuelle.",
+        "Contrairement aux jetons OAuth, elles ne sont pas limitées dans le temps et ne nécessitent pas de renouvellement automatique.",
+        "De plus, elles accordent souvent des permissions élevées, ce qui amplifie l'impact d'une compromission.",
+        "Il est recommandé de privilégier les métadonnées d'instance ou les Workload Identity Federation pour éviter ce risque."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "_note": "Grille tarifaire FICTIVE et figée, en euros par mois, inspirée des ordres de grandeur publics. Sert uniquement au projet simulé.",
+  "vm_running_eur_month": {
+    "e2-micro": 7, "e2-small": 14, "e2-medium": 28, "e2-standard-2": 55, "e2-standard-4": 110, "e2-standard-8": 220,
+    "n2-standard-2": 70, "n2-standard-4": 140, "n2-standard-8": 280, "n2-standard-16": 560, "n2-standard-32": 1120
+  },
+  "vm_vcpus": {
+    "e2-micro": 2, "e2-small": 2, "e2-medium": 2, "e2-standard-2": 2, "e2-standard-4": 4, "e2-standard-8": 8,
+    "n2-standard-2": 2, "n2-standard-4": 4, "n2-standard-8": 8, "n2-standard-16": 16, "n2-standard-32": 32
+  },
+  "storage_eur_gb_month": {"STANDARD": 0.02, "NEARLINE": 0.01, "COLDLINE": 0.004, "ARCHIVE": 0.0012},
+  "disk_eur_gb_month": 0.04
+}

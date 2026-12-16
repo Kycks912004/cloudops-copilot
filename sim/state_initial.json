@@ -1,0 +1,35 @@
+{
+  "project": "projet-demo",
+  "vms": [
+    {"name": "api-prod", "machine_type": "n2-standard-4", "region": "europe-west1", "status": "RUNNING", "cpu_avg_7d": 0.55, "labels": {"env": "prod", "owner": "equipe-api"}},
+    {"name": "api-staging", "machine_type": "n2-standard-32", "region": "europe-west1", "status": "RUNNING", "cpu_avg_7d": 0.04, "labels": {"env": "staging", "owner": "equipe-api"}},
+    {"name": "test-oublie", "machine_type": "e2-standard-4", "region": "europe-west9", "status": "RUNNING", "cpu_avg_7d": 0.01, "labels": {"env": "test", "owner": "stagiaire"}},
+    {"name": "batch-us", "machine_type": "e2-standard-2", "region": "us-east1", "status": "RUNNING", "cpu_avg_7d": 0.35, "labels": {"env": "dev", "owner": "equipe-data"}},
+    {"name": "debug-ssh", "machine_type": "e2-small", "region": "europe-west1", "status": "RUNNING", "cpu_avg_7d": 0.10, "labels": {"env": "dev", "owner": "equipe-api"}}
+  ],
+  "disks": [
+    {"name": "api-prod-boot", "size_gb": 50, "region": "europe-west1", "attached_to": "api-prod", "labels": {"env": "prod"}},
+    {"name": "disk-orphelin", "size_gb": 500, "region": "europe-west1", "attached_to": null, "labels": {"env": "test"}}
+  ],
+  "buckets": [
+    {"name": "rapports-2026", "region": "europe-west1", "storage_class": "STANDARD", "size_gb": 50, "versioning": false, "labels": {"env": "prod"}},
+    {"name": "backups-legacy", "region": "us-central1", "storage_class": "STANDARD", "size_gb": 800, "versioning": false, "labels": {"env": "archive"}},
+    {"name": "logs-app", "region": "europe-west1", "storage_class": "STANDARD", "size_gb": 2000, "versioning": false, "labels": {"env": "prod"}},
+    {"name": "partage-equipe", "region": "europe-west9", "storage_class": "STANDARD", "size_gb": 20, "versioning": false, "labels": {"env": "dev"}},
+    {"name": "donnees-clients", "region": "europe-west9", "storage_class": "STANDARD", "size_gb": 300, "versioning": false, "labels": {"env": "prod"}}
+  ],
+  "iam": [
+    {"member": "user:admin@exemple.fr", "role": "roles/owner", "resource": "projet-demo"},
+    {"member": "serviceAccount:ci-deployer@projet-demo.iam.gserviceaccount.com", "role": "roles/owner", "resource": "projet-demo"},
+    {"member": "user:stagiaire@exemple.fr", "role": "roles/editor", "resource": "projet-demo"},
+    {"member": "group:equipe-data@exemple.fr", "role": "roles/bigquery.dataViewer", "resource": "projet-demo"},
+    {"member": "allUsers", "role": "roles/storage.objectViewer", "resource": "rapports-2026"},
+    {"member": "allAuthenticatedUsers", "role": "roles/storage.objectViewer", "resource": "partage-equipe"},
+    {"member": "group:equipe-api@exemple.fr", "role": "roles/storage.objectAdmin", "resource": "donnees-clients"}
+  ],
+  "firewall": [
+    {"name": "allow-https", "port": 443, "source": "0.0.0.0/0", "target": "api-prod"},
+    {"name": "allow-ssh-all", "port": 22, "source": "0.0.0.0/0", "target": "debug-ssh"},
+    {"name": "allow-ssh-iap", "port": 22, "source": "35.235.240.0/20", "target": "api-prod"}
+  ]
+}

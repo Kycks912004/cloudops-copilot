@@ -1,0 +1,40 @@
+# Documentation publique Google Cloud (licence CC BY 4.0). Une URL par ligne.
+# Cloud Storage
+https://cloud.google.com/storage/docs/storage-classes
+https://cloud.google.com/storage/docs/access-control/making-data-public
+https://cloud.google.com/storage/docs/public-access-prevention
+https://cloud.google.com/storage/docs/uniform-bucket-level-access
+https://cloud.google.com/storage/docs/access-control/signed-urls
+https://cloud.google.com/storage/docs/object-versioning
+https://cloud.google.com/storage/docs/lifecycle
+https://cloud.google.com/storage/docs/locations
+https://cloud.google.com/storage/docs/moving-buckets
+https://cloud.google.com/storage/docs/soft-delete
+https://cloud.google.com/storage/docs/access-control/iam-roles
+https://cloud.google.com/storage/docs/access-control/iam
+# Compute Engine
+https://cloud.google.com/compute/docs/instances/stop-start-instance
+https://cloud.google.com/compute/docs/instances/suspend-resume-instance
+https://cloud.google.com/compute/docs/instances/spot
+https://cloud.google.com/compute/docs/sustained-use-discounts
+https://cloud.google.com/compute/docs/instances/committed-use-discounts-overview
+https://cloud.google.com/compute/docs/instances/apply-machine-type-recommendations-for-instances
+https://cloud.google.com/compute/docs/instances/changing-machine-type-of-stopped-instance
+https://cloud.google.com/compute/docs/general-purpose-machines
+https://cloud.google.com/compute/docs/instances/preventing-accidental-vm-deletion
+https://cloud.google.com/compute/docs/regions-zones
+https://cloud.google.com/compute/docs/disks/create-snapshots
+https://cloud.google.com/compute/docs/viewing-and-applying-idle-resources-recommendations
+# IAM
+https://cloud.google.com/iam/docs/roles-overview
+https://cloud.google.com/iam/docs/using-iam-securely
+https://cloud.google.com/iam/docs/best-practices-service-accounts
+https://cloud.google.com/iam/docs/service-account-overview
+https://cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys
+# Réseau
+https://cloud.google.com/firewall/docs/firewalls
+https://cloud.google.com/iap/docs/using-tcp-forwarding
+# Facturation et organisation
+https://cloud.google.com/billing/docs/how-to/budgets
+https://cloud.google.com/resource-manager/docs/creating-managing-labels
+https://cloud.google.com/billing/docs/how-to/export-data-bigquery

@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+_proposition/
+results_eval_log.txt
+results/partial_level*.jsonl
+.env.bak
+run_eval.bat
+start_eval_auto.bat
+results/invalid_level3_budget_bug.jsonl
